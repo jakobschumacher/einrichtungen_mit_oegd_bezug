@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Einrichtungen mit Bezug zum öffentlichen Gesundheitsdienst</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Einrichtungen mit Bezug zum öffentlichen Gesundheitsdienst</h1>
+        <p>Interaktive Ansicht verschiedener Einrichtungstyp-Klassifikationen</p>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="classification-selector">
+                <label for="classification-dropdown">Klassifikationssystem:</label>
+                <select id="classification-dropdown">
+                    <option value="">Bitte wählen...</option>
+                    <option value="emiga">EMIGA-Klassifikation (Deutsch/Gesetzesbasiert)</option>
+                    <option value="wikidata">Wikidata-Klassifikation (International)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Panel: Tree View -->
+            <div class="tree-panel">
+                <div class="panel-header">
+                    <div class="panel-title" id="tree-title">Klassifikationsbaum</div>
+                    <div class="panel-subtitle" id="tree-subtitle">Wählen Sie ein Klassifikationssystem aus</div>
+                </div>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="search-input" placeholder="Suche..." disabled>
+                </div>
+                <div class="tree-container" id="tree-container">
+                    <div class="empty-state">
+                        <p>Wählen Sie ein Klassifikationssystem aus dem Dropdown aus.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Detail View -->
+            <div class="detail-panel">
+                <div class="panel-header">
+                    <div class="panel-title">Details</div>
+                    <div class="panel-subtitle">Zusätzliche Informationen zur Auswahl</div>
+                </div>
+                <div class="detail-content" id="detail-content">
+                    <div class="empty-state">
+                        <p>Wählen Sie einen Einrichtungstyp aus der Liste aus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data_loader.js"></script>
+    <script src="institutions_data.js"></script>
+    <script src="classification_viewer.js"></script>
+</body>
+</html>
